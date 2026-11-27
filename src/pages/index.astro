@@ -10,9 +10,14 @@ const CYCLE_IMAGES = true;
 
 // Shift an image's crop, keyed by folder/filename without extension.
 // Negative x moves the visible area right (shows more of the image's right side); positive moves it left.
-const cropShift: Record<string, { x?: number; y?: number }> = {
+// Negative y moves the visible area down; positive moves it up. Numbers are px; strings are any CSS length
+// (cqw is a percent of the panel's width, so the shift scales with the image).
+const cropShift: Record<string, { x?: number | string; y?: number | string }> = {
   'Left/1': { x: -60 },
+  'Left/7': { y: '5cqw' }, // centres the soap
+  'Right/5': { x: '50%' }, // pinned to the far right edge
 };
+const len = (v: number | string) => (typeof v === 'number' ? `${v}px` : v);
 
 type ImageGlob = Record<string, { default: ImageMetadata }>;
 const inOrder = (glob: ImageGlob) =>
@@ -23,7 +28,7 @@ const inOrder = (glob: ImageGlob) =>
       const { x = 0, y = 0 } = cropShift[key] ?? {};
       return {
         image: mod.default,
-        position: x || y ? `calc(50% + ${x}px) calc(50% + ${y}px)` : undefined,
+        position: x || y ? `calc(50% + ${len(x)}) calc(50% + ${len(y)})` : undefined,
       };
     });
 
@@ -180,6 +185,8 @@ const sizesFor = (image: ImageMetadata) => {
     flex: 1 1 0;
     min-width: 0;
     overflow: hidden;
+    /* Lets crop shifts use cqw units */
+    container-type: inline-size;
   }
 
   /* Images stack in each half; only the active one shows */
