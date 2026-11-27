@@ -280,7 +280,8 @@ const sizesFor = (image: ImageMetadata) => {
   /* About view: the card grows into a three-column layout with the tags pinned bottom right */
   .intro-card[data-view='about'] {
     display: block;
-    width: 752px;
+    width: 781px;
+    max-width: calc(100% - 32px);
     height: auto;
     max-height: calc(100dvh - 32px);
     overflow-y: auto;

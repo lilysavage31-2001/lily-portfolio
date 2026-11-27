@@ -45,7 +45,8 @@ const attrs = Astro.props;
 
   .about-panel {
     display: grid;
-    grid-template-columns: 343px 1fr 170px;
+    /* Bio measure is set so no paragraph ends on a single word (widow) in Helvetica Neue 13px */
+    grid-template-columns: 372px 1fr 170px;
     color: #000;
   }
 
@@ -61,15 +62,26 @@ const attrs = Astro.props;
   .about-copy,
   .about-services ul {
     font-size: 13px;
-    line-height: 1.1;
+    /* Shared leading keeps the bio and Services lines on one baseline grid */
+    line-height: 1.2;
   }
 
   .about-copy {
     margin-top: 10.9px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    /* Paragraph space equals one line of leading */
+    gap: 1.2em;
     font-family: 'Helvetica Neue', Arial, sans-serif;
+    /* Ragged right, no automatic hyphenation, kerning and ligatures on */
+    text-align: left;
+    hyphens: manual;
+    font-kerning: normal;
+    font-variant-ligatures: common-ligatures;
+    text-rendering: optimizeLegibility;
+    hanging-punctuation: first;
+    /* Backstop for other fonts and screen widths: browsers rebalance the last lines to avoid widows */
+    text-wrap: pretty;
   }
 
   .about-services {
