@@ -35,10 +35,10 @@ export const projectData: Record<string, ProjectInfo> = {
     recognition: '<a href="https://bestawards.co.nz/digital/e-commerce-websites/seachange/activist/" target="_blank" rel="noopener">Best Awards Bronze</a>',
   },
   '7': {
-    name: 'PATINA X VILAR SECO / SOCIAL CONTENT',
+    name: 'PATINA X VILAR SECO / PHOTOGRAPHY / EDITORIAL DESIGN',
     client: 'Patina\nVilar Seco',
     year: '2026',
-    deliverables: 'Art Direction\nPhotography',
+    deliverables: 'Art Direction\nPhotography\nEditorial Design',
     solution: 'Photography of the Patina lingerie sets in the setting of the Vilar Seco bedroom, I photographed the collection without a model, in the guest rooms of a winery in Portugal. Each piece is placed into the room: draped over a brass bedframe, laid across a floral bedspread, hung on a wooden chair so the garments feel personal, as if just taken off. Soft natural light and faded, warm tones give the images the quality of an old photograph. The imagery was shot for use across social media, the website and email, giving the brand one consistent editorial look from first impression to purchase.',
   },
   '6': {
@@ -50,7 +50,7 @@ export const projectData: Record<string, ProjectInfo> = {
     halfSize: ['Tapestry_animation2'],
   },
   '5': {
-    name: 'WINNIE CATHERINE / ART DIRECTION',
+    name: 'WINNIE CATHERINE / ART DIRECTION / GRAPHIC DESIGN',
     client: 'Winnie Catherine',
     collaborators: 'Photography by Katie Begbie\nHMU by Josie Wignall\nModel: Sabrina Brunton',
     year: '2026',
