@@ -60,7 +60,7 @@ export const projectData: Record<string, ProjectInfo> = {
   '4': {
     name: 'HOTEL DES ARTISTES / GRAPHIC DESIGN',
     client: 'Hotel Des Artistes\n(Personal Project)',
-    year: '2026 WIP',
+    year: '2026',
     deliverables: 'Brand Identity\nPhotography',
     solution: 'The aim for this work in progress, is a mark that feels as though it has always been there, yet still reads as contemporary. Its shape borrows from old hotel stationery: an italic serif name above a stacked address, with a small date in a stamp-like frame. The modern feel comes from how it’s handled. It’s set black on cream with no colour and kept small, and on some pieces the type is turned on an angle. The patterned wallpaper, stripes and velvet supply all the richness, so the mark sits quietly within the interiors as part of the setting, much like a piece of stationery left on a chair.',
   },
