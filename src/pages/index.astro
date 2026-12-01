@@ -11,10 +11,10 @@ const CYCLE_IMAGES = true;
 // Shift an image's crop, keyed by folder/filename without extension.
 // Negative x moves the visible area right (shows more of the image's right side); positive moves it left.
 // Negative y moves the visible area down; positive moves it up. Numbers are px; strings are any CSS length
-// (cqw is a percent of the panel's width, so the shift scales with the image).
+// (var(--panel-w) is the panel's width, so the shift scales with the image).
 const cropShift: Record<string, { x?: number | string; y?: number | string }> = {
   'Left/1': { x: -60 },
-  'Left/7': { y: '5cqw' }, // centres the soap
+  'Left/7': { y: 'calc(var(--panel-w) * 0.05)' }, // centres the soap
   'Right/5': { x: '50%' }, // pinned to the far right edge
 };
 const len = (v: number | string) => (typeof v === 'number' ? `${v}px` : v);
@@ -185,8 +185,9 @@ const sizesFor = (image: ImageMetadata) => {
     flex: 1 1 0;
     min-width: 0;
     overflow: hidden;
-    /* Lets crop shifts use cqw units */
-    container-type: inline-size;
+    /* Panel width for crop shifts. Set from the viewport rather than container units,
+       which iOS Safari can mis-size on first load, leaving a gap on the right */
+    --panel-w: 50vw;
   }
 
   /* Images stack in each half; only the active one shows */
@@ -232,7 +233,8 @@ const sizesFor = (image: ImageMetadata) => {
   .intro-card {
     position: relative;
     z-index: 1;
-    width: 372px;
+    /* Text measure of 304px keeps "and lifestyle." together on the last line (fits 292–318px) */
+    width: 358px;
     height: 268px;
     background: #fff;
     padding: 32px 27px 27px;
@@ -255,6 +257,8 @@ const sizesFor = (image: ImageMetadata) => {
     text-align: center;
     font-kerning: normal;
     text-rendering: optimizeLegibility;
+    /* Backstop on very narrow phones: avoid a single word on the last line */
+    text-wrap: pretty;
   }
 
   .contact-details {
@@ -388,9 +392,13 @@ const sizesFor = (image: ImageMetadata) => {
       flex-direction: column;
     }
 
+    .hero-panel {
+      --panel-w: 100vw;
+    }
+
     .intro-card {
       width: calc(100% - 32px);
-      max-width: 372px;
+      max-width: 344px;
       height: auto;
       padding: 28px 20px 24px;
     }
