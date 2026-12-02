@@ -4,9 +4,12 @@ import { getProjectFolders, fetchProjectMedia } from '../lib/cloudinary';
 import type { ProjectFolder, CloudinaryMedia } from '../lib/cloudinary';
 import { projectData, projectSlug } from '../lib/projects';
 
+// Only the highest-numbered folders are shown
+const MAX_PROJECTS = 8;
+
 let projects: ProjectFolder[] = [];
 try {
-  projects = await getProjectFolders();
+  projects = (await getProjectFolders()).slice(0, MAX_PROJECTS);
 } catch (error) {
   console.error('Failed to fetch project folders:', error);
 }
@@ -31,13 +34,13 @@ await Promise.all(
     <div class="projects-grid">
       {projects.map((project) => {
         const thumb = thumbnails.get(project.id) ?? project.cover;
-        const caption = project.cover?.title || projectData[project.id]?.name || '';
+        const caption = projectData[project.id]?.caption || project.cover?.title || projectData[project.id]?.name || '';
         return (
           <a href={`/project/${projectSlug(project.id)}`} class="project-card">
             {thumb?.resource_type === 'video' ? (
               <video src={thumb.secure_url} autoplay muted loop playsinline />
             ) : thumb && (
-              <img src={thumb.secure_url} alt={project.cover?.title || `Project ${project.id}`} />
+              <img src={thumb.secure_url} alt={caption || `Project ${project.id}`} />
             )}
             <span class="project-label">
               {caption.split('|').map((part) => (
@@ -53,13 +56,16 @@ await Promise.all(
 
 <style>
   .projects {
-    padding: 70px 1.5rem 2.5rem;
+    padding: 40vh 10% 2.5rem;
   }
 
+  /* One top-aligned row with no gaps. Columns are 10% of the page width,
+     and shrink to stay inside the margins when there are more than 8 projects. */
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 200px 20px;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 10vw);
+    justify-content: center;
     align-items: start;
     width: 100%;
   }
@@ -76,17 +82,20 @@ await Promise.all(
     display: block;
   }
 
+  /* Hidden until hover, but still takes up space so nothing shifts */
   .project-label {
     margin-top: 6px;
+    padding: 0 4px;
     font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 11px;
+    font-size: 8.25px;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.09px;
     line-height: 1.1;
     text-align: center;
     color: #000;
-    opacity: 0.33;
+    opacity: 0;
+    pointer-events: none;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -96,8 +105,16 @@ await Promise.all(
     display: block;
   }
 
-  .project-card:hover .project-label {
+  .project-card:hover .project-label,
+  .project-card:focus-visible .project-label {
     opacity: 1;
+  }
+
+  /* Touch screens can't hover, so captions stay visible */
+  @media (hover: none) {
+    .project-label {
+      opacity: 1;
+    }
   }
 
   @media (max-width: 768px) {
@@ -106,7 +123,9 @@ await Promise.all(
     }
 
     .projects-grid {
+      grid-auto-flow: row;
       grid-template-columns: repeat(2, 1fr);
+      gap: 200px 20px;
     }
   }
 </style>

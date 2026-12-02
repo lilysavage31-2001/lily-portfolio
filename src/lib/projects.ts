@@ -2,6 +2,7 @@
 // Edit each project's details here. The key is the folder number (id).
 // thumbnail: part of a filename to use as the Projects page thumbnail
 //   instead of the first image (can be a video).
+// caption: Projects page caption to use instead of the cover image's Cloudinary title.
 // halfSize: parts of filenames to show at half size on the project page.
 export interface ProjectInfo {
   name: string;
@@ -13,6 +14,7 @@ export interface ProjectInfo {
   solution?: string;
   recognition?: string;
   thumbnail?: string;
+  caption?: string;
   halfSize?: string[];
 }
 
@@ -59,6 +61,7 @@ export const projectData: Record<string, ProjectInfo> = {
   },
   '4': {
     name: 'HOTEL DES ARTISTES / GRAPHIC DESIGN',
+    caption: 'HOTEL DES ARTISTES / GRAPHIC DESIGN',
     client: 'Hotel Des Artistes\n(Personal Project)',
     year: '2026',
     deliverables: 'Brand Identity\nPhotography',
@@ -73,6 +76,7 @@ export const projectData: Record<string, ProjectInfo> = {
   },
   '2': {
     name: 'FURTHER READING / GRAPHIC DESIGN',
+    caption: 'FURTHER READING / GRAPHIC DESIGN',
     client: 'Further Reading',
     year: '2026 WIP',
     deliverables: 'Brand Identity\nWebsite Design\nEditorial Design',
