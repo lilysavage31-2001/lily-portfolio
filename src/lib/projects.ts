@@ -68,11 +68,11 @@ export const projectData: Record<string, ProjectInfo> = {
     solution: 'The aim for this work in progress, is a mark that feels as though it has always been there, yet still reads as contemporary. Its shape borrows from old hotel stationery: an italic serif name above a stacked address, with a small date in a stamp-like frame. The modern feel comes from how it’s handled. It’s set black on cream with no colour and kept small, and on some pieces the type is turned on an angle. The patterned wallpaper, stripes and velvet supply all the richness, so the mark sits quietly within the interiors as part of the setting, much like a piece of stationery left on a chair.',
   },
   '3': {
-    name: 'UNDERLENA X FRAME HOTEL / SOCIAL CONTENT',
-    client: 'Underlena\nFrame Hotel',
+    name: 'LOVE JAMES JEWELLERY / ART DIRECTION',
+    client: 'Love James',
     year: '2026',
-    deliverables: 'Art Direction\nGraphic Design',
-    solution: 'A series of photographs taken for Frame Hotel in Austin, Texas. The series leans into the room’s late-90s character: aqua glass mosaic tiles, a frameless glass shower and a bath set into a tiled ledge. Rather than styling it into something new, I let the bathroom’s era lead. Underlena’s red pieces are draped over the bath edge and laid across the tiles as if just taken off.',
+    deliverables: 'Art Direction\nStyling',
+    solution: 'I carried out Mood boarding, Model scouting, Set scouting, on set styling, and post production involving printing and rescanning the images to add a tactility and physical dimension to the images. The shoot involved capturing the Love James collection of jewellery in outfits that weren’t Love James’ typical bridalwear. The model wears a simple white tee paired with an extravagant pearl necklace.',
   },
   '2': {
     name: 'FURTHER READING / GRAPHIC DESIGN',
