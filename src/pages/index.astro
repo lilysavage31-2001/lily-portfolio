@@ -246,11 +246,13 @@ const sizesFor = (image: ImageMetadata) => {
   /* Intro view: text and tags sit together as one group in the middle of the card */
   .intro-card[data-view='intro'] {
     justify-content: center;
-    gap: 20px;
+    gap: 26px;
     padding-block: 28px;
   }
 
   .intro-text {
+    /* Breaks the lines after "Graphic" and "working" */
+    max-width: 288px;
     display: flex;
     flex-direction: column;
     gap: 15.87px;
