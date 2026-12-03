@@ -71,7 +71,7 @@ const sizesFor = (image: ImageMetadata) => {
 
     <div class="intro-card" id="intro-card" data-view="intro">
       <div class="intro-text" id="intro-about">
-        <p>Lily is a <span class="nowrap">London-based</span> Graphic Designer and Art Director working across fashion and lifestyle.</p>
+        <p>Lily Savage is a <span class="nowrap">London-based</span> Graphic Designer and Art Director working across fashion and lifestyle.</p>
       </div>
 
       <div class="contact-details" id="intro-contact" hidden>
@@ -232,7 +232,6 @@ const sizesFor = (image: ImageMetadata) => {
   .intro-card {
     position: relative;
     z-index: 1;
-    /* Text measure of 304px keeps "and lifestyle." together on the last line (fits 292–318px) */
     width: 358px;
     height: 268px;
     background: #fff;
@@ -242,6 +241,13 @@ const sizesFor = (image: ImageMetadata) => {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+  }
+
+  /* Intro view: text and tags sit together as one group in the middle of the card */
+  .intro-card[data-view='intro'] {
+    justify-content: center;
+    gap: 20px;
+    padding-block: 28px;
   }
 
   .intro-text {
